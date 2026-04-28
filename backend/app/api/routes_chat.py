@@ -3,8 +3,8 @@ from pathlib import Path
 from fastapi import APIRouter
 from pydantic import BaseModel
 
+from agents.runtime.langgraph_agent import LangGraphReActAgent
 from agents.runtime.models import default_model
-from agents.runtime.react_agent import ReActAgent
 from agents.runtime.tool_registry import ToolRegistry
 from agents.tools.calculator import CalculatorTool
 from agents.tools.file_reader import FileReaderTool
@@ -29,7 +29,7 @@ async def chat(req: ChatRequest):
             "file_reader": FileReaderTool(root_dir=Path("/app")),
         }
     )
-    agent = ReActAgent(model=default_model(), tools=tools)
+    agent = LangGraphReActAgent(model=default_model(), tools=tools)
     result = await agent.run(session_id=req.session_id, message=req.message)
 
     TraceLogger(base_dir=Path("backend/app/logging/traces")).write_session(

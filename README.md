@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # InsightForge
 
 Day-wise build of an agentic, multimodal RAG system.
@@ -36,7 +35,7 @@ curl -s http://localhost:8000/health | jq .
 - `GET /ingest/{job_id}`
 - `GET /health`
 
-=======
-# insight_forge
-end to end rag multiagent app
->>>>>>> 64bf359b52e93bfd1f9f32507cc4df6b4b494cab
+### Agent runtime
+- `/chat` now runs a LangGraph-based ReAct agent.
+- Model provider is selected via env (`MODEL_PROVIDER` with OpenAI/Gemini/mock).
+
